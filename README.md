@@ -104,6 +104,7 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 - [ ] **Etapa 4** — Formulário com `<input type="file">` (confirmar que o Wii U abre o seletor de imagens)
 - [ ] **Etapa 5** — Rota que recebe o POST e salva a imagem numa pasta
 - [ ] **Etapa 5.1** — Investigação: registrar em log tudo que o Wii U envia (ver seção 8)
+- [ ] **Etapa 5.2 (3DS)** — Suporte ao Nintendo 3DS: ler o EXIF `Software` da foto (Pillow) e consultar `dados/3ds_titulos.json`; layout estreito (tela de 320 px)
 - [ ] **Etapa 6** — Campo para marcar o jogo no mesmo formulário
 - [ ] **Etapa 7** — Pastas por jogo, nome de arquivo único, evitar duplicatas por hash
 - [ ] **Etapa 8** — Galeria para navegar nas imagens
@@ -204,6 +205,11 @@ campo de jogo porque o servidor lia o nome do arquivo. **Ainda não confirmado n
 nosso Wii U**: o log da Etapa 5 deve gravar o nome do arquivo **antes** de qualquer
 `secure_filename`. As imagens não trazem o jogo no EXIF (só JFIF), então o item 3
 fica em segundo plano. Tabela pronta em `dados/wiiu_titulos.json` (2875 jogos).
+
+**3DS (mesmo projeto de terceiros):** lá o jogo vem **dentro da imagem**, no EXIF
+`Software` (ex.: `00863`) com `Model = Nintendo 3DS`; o nome do arquivo (`HNI_0048.JPG`)
+não ajuda. Mesma regra de código do Wii U. Conferido nas 5 fotos de teste.
+Tabela em `dados/3ds_titulos.json` (4240 jogos). Detalhes em `dados/LEIA-ME.md`.
 
 **Pista do site original, NÃO verificada** (backup de 17/04/2020 em
 `original-backup/`; material achado na internet, pode estar errado ou incompleto
@@ -399,6 +405,9 @@ Post-Screen original. **Não é para consertar agora.** Pendências:
   arquivo e botão submit; evitar esconder o `<input type="file">` no primeiro teste.
 - **Login**: a tela "Entrar no Twitter/Facebook/Tumblr" contradiz a regra "sem
   login"; pode virar a tela de escolher o jogo (Etapa 6).
+- **3DS (layout)**: o layout atual é fixo em 854 × 480 (Wii U). A tela do 3DS é de
+  320 × 240 (baixo) e 400 × 240 (cima), então precisa de uma versão fluida ou
+  estreita, escolhida pelo User-Agent (`Nintendo 3DS`). Fica para a Etapa 5.2.
 - **Texto**: escolher entre português do Brasil e de Portugal ("ecrã" vs. "tela").
 - **`<label>`** de "Selecione uma imagem" sem `for`.
 - No Flask, `style.css` e `script.js` vão para a pasta `static/`.
