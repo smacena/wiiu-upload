@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width" />
+<link type="text/css" rel="stylesheet" href="css/main.css" />
+<link type="text/css" rel="stylesheet" href="css/layout.css" />
+<script type="text/javascript" src="js/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" src="js/jquery.cookie.js"></script>
+<script type="text/javascript" src="js/main.js"></script>
+<script type="text/javascript" src="layout.js"></script>
+<title>Wii U Image Share</title>
+<script type="text/javascript">
+$(function(){
+    if(is_login()){
+        auto_scroll(220);
+    }else{
+        auto_scroll(120);
+    }
+    init_layout();
+});
+
+function alert_twitter(){
+    alert("Please note that images\nposted to Twitter using this\nfeature are subject to the\nterms of use and privacy\npolicy set forth by Twitter.");
+}
+
+function alert_facebook(){
+    alert("Please note that images\nposted to Facebook using\nthis feature are subject to\nthe terms of use and\nprivacy policy set forth by\nFacebook.");
+}
+
+function alert_tumblr(){
+    alert("Please note that images\nposted to Tumblr using this\nfeature are subject to the\nterms of use and privacy\npolicy set forth by Tumblr.");
+}
+
+</script>
+</head>
+<body onload="set_share_buttons();">
+<div class="container">
+  <div class="page-header">
+    <h1><img src="img/logo_US_en.png" width="530" height="80" alt="Wii U Image Share" /></h1>
+  </div>
+  
+  <div class="body">
+  
+  <div class="contents">
+
+    
+    <div class="site-desc" style="display: none;">This tool enables you to post screenshots of the software you are playing on the Wii U with ease.</div>
+    
+    <div class="area-login">
+
+        <div class="area-btn twitter" style="display: none;" onclick="alert_twitter()"><a href="getRequestTokenTW" class="btn-twitter">Log in to Twitter</a></div>
+    <div class="login-account login-twitter" style="display: none;">
+    <p class="check-twitter"></p><span class="text-twitter">Twitter: </span>
+    <a href="logoutTW" class="btn-logout">Log out</a>
+    </div>
+        
+        <div class="area-btn facebook" style="display: none;" onclick="alert_facebook()"><a href="getRequestTokenFB" class="btn-facebook">Log in to Facebook</a></div>
+    <div class="login-account login-facebook" style="display: none;">
+    <p class="check-facebook"></p><span class="text-facebook">Facebook: </span>
+    <a href="logoutFB" class="btn-logout">Log out</a>
+    </div>
+        
+         <div class="area-btn tumblr" style="display: none;" onclick="alert_tumblr()"><a href="getRequestTokenTB" class="btn-tumblr">Log in to Tumblr</a></div>
+    <div class="login-account login-tumblr" style="display: none;">
+    <p class="check-tumblr"></p><span class="text-tumblr">Tumblr: </span>
+    <a href="logoutTB" class="btn-logout">Log out</a>
+    </div>
+    
+    </div>
+    
+    <div class="area-upload" style="display: none;">
+        
+    <form enctype="multipart/form-data" action="postImage" method="post" onsubmit="return check_image_selected();">
+      <input type="hidden" name="hidden_key" value="d6075f7168958bd729e1134ce3305e77">
+      <div class="upload-file-notice">Select software screenshots. </div>
+      <div><input type="file" name="image" class="upload-file" />
+      </div>
+      <div class="input-area">Add comment (up to 80 characters): <br /><input type="text" maxlength="80" name="message" class="form-text">
+      </div>
+
+      <div class="input-notice">A <a href="titlelist">tag</a> for the software may be added automatically.</div>
+
+      </div>
+      
+      <div class="area-submit" style="display: none;">
+      	<p class="sns-name">Post to </p>
+      	<button type="submit" class="btn-submit"><p class="icon-post"></p><span>Post</span></button>
+      </div>
+    </form>
+  </div>
+  
+  </div>
+  
+  <div class="page-footer">
+  <div class="share-button"></div>
+  <div class="copyright-right">
+    <img src="img/nintendo.png" />
+    <p>&copy; 2013 Nintendo</p>
+  </div>
+  <ul>
+    <li><a class="link-text-left" href="titlelist">Hashtag List</a></li>
+    <li><a class="link-text-left" href="http://www.nintendo.com/wiiu/image-share">About This Tool</a></li>
+    <li><a class="link-text-left" href="notice">Legal Notices</a></li>
+    <li><a class="link-text-left" href="contact">Contact</a></li>
+  </ul>
+  </div>
+  
+  </div>
+  
+  <div class="messages" style="display: none;">
+  	<p id="file_not_selected">No file has been selected.</p>
+  </div>
+</body>
+</html>

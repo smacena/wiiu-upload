@@ -1,0 +1,55 @@
+@charset "utf-8";
+
+ul.share {
+	margin          : 0;
+	padding         : 0;
+	list-style-type : none;
+	font-size       : 14px;
+}
+
+ul.share li {
+	padding : 0;
+	margin : 0;
+	float : left;
+	border-bottom : 0px;
+}
+
+div.share-button .box{
+	padding : 0;
+	margin : 0;
+	display: inline-block;
+	width : 113px;
+	vertical-align: top;
+}
+
+.s-fix{
+	display    : block;
+	min-height : 1px;
+}
+
+iframe.twitter-share-button {
+	/*width: 90px!important;
+	max-width: 105px!important;*/
+}
+/*
+     FILE ARCHIVED ON 03:33:45 Apr 17, 2020 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 23:43:20 Nov 29, 2026.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  capture_cache.get: 0.283
+  captures_list: 0.37
+  exclusion.robots: 0.032
+  exclusion.robots.policy: 0.023
+  esindex: 0.006
+  cdx.remote: 5.975
+  LoadShardBlock: 76.756 (3)
+  PetaboxLoader3.datanode: 97.668 (5)
+  PetaboxLoader3.resolve: 84.109 (3)
+  load_resource: 151.935 (2)
+  revisit.resolve: 104.571
+*/

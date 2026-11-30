@@ -1,0 +1,243 @@
+/* Layout para o navegador do Wii U (WebKit antigo, ~2012), tela do GamePad: 854 x 480 px.
+   Regras que seguimos de propósito:
+   - sem flexbox, sem "gap", sem unidades rem/vh/vw;
+   - gradiente sempre com cor sólida antes (reserva) e com -webkit-;
+   - centralizar com text-align e margin: 0 auto;
+   - nenhum JavaScript. */
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f1f1f1;
+  color: #222;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+/* ---------- cabeçalho ---------- */
+
+.cabecalho {
+  text-align: center;
+  padding: 24px 0 27px;
+  white-space: nowrap;
+}
+
+.cabecalho img {
+  width: 65px;
+  height: 58px;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+.cabecalho .titulo {
+  display: inline-block;
+  vertical-align: middle;
+  color: #f5a21f;
+  font-size: 42px;
+  font-weight: normal;
+  letter-spacing: -1px;
+}
+
+/* ---------- cartão branco ---------- */
+
+.cartao {
+  background: #fff;
+  margin: 0 7px;
+  padding: 16px 20px 22px;
+  text-align: center;
+}
+
+.cartao.esquerda {
+  text-align: left;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.texto {
+  margin: 0 0 18px;
+  font-size: 22px;
+}
+
+/* ---------- botões grandes do menu ----------
+   Imagens PNG do original (480 x 72), como no site da Nintendo; o texto é HTML. */
+
+.botao {
+  display: block;
+  width: 480px;
+  height: 72px;
+  line-height: 72px;
+  margin: 0 auto 10px;
+  color: #fff;
+  font-size: 24px;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+}
+
+.botao.azul-claro  { background-image: url(img/btn_azulclaro.png); }
+.botao.azul-escuro { background-image: url(img/btn_azulescuro.png); }
+.botao.ardosia     { background-image: url(img/btn_ardosia.png); }
+
+.botao.ultimo {
+  margin-bottom: 0;
+}
+
+/* ---------- formulário ---------- */
+
+.rotulo {
+  display: block;
+  margin: 0 0 7px;
+  color: #8c8c8c;
+  font-size: 22px;
+}
+
+.campo {
+  margin: 0 0 14px;
+}
+
+/* O seletor de arquivo fica SEM estilo: o Wii U desenha o botão "Navegar"
+   e o texto "Nenhum arquivo selecionado." sozinho. */
+input[type="file"] {
+  font-size: 20px;
+}
+
+input.texto-campo {
+  width: 560px;
+  height: 34px;
+  padding: 0 6px;
+  font-size: 20px;
+  border: 1px solid #9a9a9a;
+  background: #fff;
+}
+
+.ajuda {
+  margin: 8px 0 0;
+  color: #8c8c8c;
+  font-size: 18px;
+}
+
+.linha {
+  border: 0;
+  border-top: 1px solid #e3e3e3;
+  height: 0;
+  margin: 14px 0 14px;
+}
+
+.pergunta {
+  margin: 0 0 10px 6px;
+  color: #e39a2b;
+  font-size: 21px;
+}
+
+/* botão laranja "Publicar" (480 x 112), com o ícone branco à esquerda */
+.publicar {
+  display: block;
+  position: relative;
+  width: 480px;
+  height: 112px;
+  margin: 0 auto;
+  padding: 0 0 0 60px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 36px;
+  line-height: 100px;
+  text-shadow: 0 -1px 0 #e26f00;
+  background-color: #fff;
+  background-image: url(img/btn_publicar.png);
+  background-repeat: no-repeat;
+  border: 0;
+  cursor: pointer;
+}
+
+.publicar img {
+  position: absolute;
+  left: 12px;
+  top: 18px;
+  width: 68px;
+  height: 60px;
+}
+
+/* ---------- tela "enviado" ---------- */
+
+.titulo-ok {
+  margin: 4px 0 6px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.voltar {
+  display: block;
+  width: 248px;
+  height: 72px;
+  line-height: 72px;
+  margin: 18px auto 0;
+  color: #323232;
+  font-size: 24px;
+  text-align: center;
+  text-decoration: none;
+  background-color: #fff;
+  background-image: url(img/btn_voltar.png);
+  background-repeat: no-repeat;
+}
+
+/* link com a seta redonda (btn_link_00 do original) */
+.link-seta {
+  display: inline-block;
+  height: 28px;
+  padding: 0 0 10px 44px;
+  line-height: 28px;
+  color: #323232;
+  font-size: 22px;
+  text-decoration: none;
+  background-image: url(img/btn_seta.png);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+}
+
+/* ---------- rodapé ---------- */
+
+.rodape {
+  margin: 10px 10px 30px 10px;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* marca: imagem 160 x 40 + texto de copyright, como o bloco da Nintendo no original.
+   Para trocar a imagem, salve a sua por cima de img/marca.png (160 x 40, fundo transparente). */
+.marca {
+  margin: 0;
+  color: #8c8c8c;
+  font-size: 20px;
+  line-height: 1.0;
+  text-align: center;
+}
+
+.marca img {
+  display: block;
+  width: 160px;
+  height: 40px;
+  margin: 4px auto 0;
+  border: 0;
+}
+
+.marca p {
+  margin: 4px 0 0;
+}
+
+/* variante com link à esquerda e marca à direita (tela do formulário) */
+.rodape .esquerda-link {
+  float: left;
+  margin-top: 4px;
+}
+
+.rodape .marca.direita {
+  float: right;
+  width: 160px;
+}

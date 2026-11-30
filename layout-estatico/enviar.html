@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Enviar imagem</title>
+  <meta name="viewport" content="width=854">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="cabecalho">
+    <img src="img/logo-laranja.png" width="65" height="58" alt=""><span class="titulo">Posta-Imagens Wii U</span>
+  </div>
+
+  <div class="cartao esquerda">
+
+    <!-- Na Etapa 5 o servidor Flask recebe este POST na rota /enviar.
+         O enctype multipart é obrigatório; sem ele o arquivo não vai. -->
+    <form action="/enviar" method="post" enctype="multipart/form-data">
+
+      <div class="campo">
+        <label class="rotulo" for="imagem">Selecione uma imagem:</label>
+        <!-- Sem estilo e sem esconder: o Wii U mostra "Navegar" e abre a janela
+             com as telas do jogo.
+             Primeiro teste: o mais simples possível, sem o atributo accept.
+             Variações (accept="image/*" etc.) ficam para a Etapa 5.1. -->
+        <input type="file" id="imagem" name="imagem">
+      </div>
+
+      <div class="campo">
+        <label class="rotulo" for="jogo">Nome do jogo (até 80 caracteres):</label>
+        <input class="texto-campo" type="text" id="jogo" name="jogo" maxlength="80">
+        <p class="ajuda">Se deixar em branco, a imagem fica em "sem jogo".</p>
+      </div>
+
+      <hr class="linha">
+
+      <p class="pergunta">Enviar para o computador?</p>
+
+      <button type="submit" class="publicar">
+        <img src="img/post.png" width="68" height="60" alt="">Publicar
+      </button>
+
+    </form>
+  </div>
+
+  <div class="rodape">
+    <div class="esquerda-link"><a class="link-seta" href="index.html">Voltar ao início</a></div>
+    <div class="marca direita"><img src="img/marca.png" width="160" height="40" alt=""><p>&copy; 2026 Sandro</p></div>
+  </div>
+
+</body>
+</html>
