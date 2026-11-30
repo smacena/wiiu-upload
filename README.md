@@ -99,7 +99,7 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 ## 6. Roteiro (checklist)
 
 - [x] **Etapa 1** — Ambiente: Python, venv e Flask funcionando (Ubuntu feito; Mac pendente)
-- [ ] **Etapa 2** — Servidor "Hello World" acessível pelo IP, no navegador do computador
+- [x] **Etapa 2** — Servidor "Hello World" acessível pelo IP, no navegador do computador (Ubuntu, porta 3000)
 - [ ] **Etapa 3** — Mesma página aberta no navegador do Wii U
 - [ ] **Etapa 4** — Formulário com `<input type="file">` (confirmar que o Wii U abre o seletor de imagens)
 - [ ] **Etapa 5** — Rota que recebe o POST e salva a imagem numa pasta
@@ -394,5 +394,7 @@ Post-Screen original. **Não é para consertar agora.** Pendências:
 
 - Sistema em uso agora: **Ubuntu**.
 - Etapa 1 concluída no Ubuntu (projeto em `~/VS_Projects/wiiu-upload`, Flask 3.1.3).
-  O Mac fica como pendência (seção 5). Próximo passo: Etapa 2 (Hello World).
+  O Mac fica como pendência (seção 5). Etapa 2 concluída no Ubuntu: `server.py`
+  serve o `layout-estatico/` na porta 3000 e imprime o User-Agent de cada acesso.
+  Próximo passo: Etapa 3 (abrir no navegador do Wii U e anotar o User-Agent).
 - O VS Code já foi baixado.
