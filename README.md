@@ -84,7 +84,7 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 | Python 3 e venv | ⏳ | ✅ (Python 3.10.12; precisou de `sudo apt install python3.10-venv`) |
 | Flask instalado no `.venv` | ⏳ | ✅ (Flask 3.1.3) |
 | Firewall liberando a porta 3000 | ⏳ | ⏳ |
-| Repositório do projeto (`smacena/wiiu-upload`, privado) | ⏳ clonar | ⏳ ligar a pasta local |
+| Repositório do projeto (`smacena/wiiu-upload`, privado) | ⏳ clonar | ✅ ligado à `main` |
 
 **Diferenças entre os sistemas:**
 
