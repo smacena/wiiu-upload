@@ -192,6 +192,19 @@ escondê-lo atrás de um botão estilizado), para saber se o Wii U abre o seleto
 pesquisar: `request.files`, `secure_filename` (do `werkzeug.utils`),
 `file.save()` e `app.config["MAX_CONTENT_LENGTH"]` (limite de tamanho).
 
+**Pista forte (projeto de terceiros ImageShare): o nome do arquivo.** O
+projeto https://github.com/corbindavenport/imageshare (GPL-3.0; **não copiamos o
+código dele**) detecta o jogo do Wii U assim: o seletor de arquivo do sistema
+entrega a screenshot com o nome `WiiU_screenshot_TV_<5 caracteres>.jpg` (ou
+`..._GamePad_...` para a tela do GamePad), e esses 5 caracteres são parte do Title
+ID do jogo. Conferido nas 3 screenshots reais do repositório deles (1280x720, JPEG,
+sem EXIF): `010ED` = MARIO KART 8, `01436` = Zelda Wind Waker HD, `019E6` = Zelda
+Twilight Princess HD. Isso também explica o site original: o formulário não tinha
+campo de jogo porque o servidor lia o nome do arquivo. **Ainda não confirmado no
+nosso Wii U**: o log da Etapa 5 deve gravar o nome do arquivo **antes** de qualquer
+`secure_filename`. As imagens não trazem o jogo no EXIF (só JFIF), então o item 3
+fica em segundo plano. Tabela pronta em `dados/wiiu_titulos.json` (2875 jogos).
+
 **Pista do site original, NÃO verificada** (backup de 17/04/2020 em
 `original-backup/`; material achado na internet, pode estar errado ou incompleto
 e **não é base do nosso formulário**):
@@ -233,7 +246,7 @@ mais complexo; parar assim que algo útil aparecer:
 **Frentes extras da investigação** (objetivo: explorar o máximo possível, sem
 desbloquear o console):
 
-6. **Nome original do arquivo**: gravar `file.filename` *antes* de passar por
+6. **Nome original do arquivo (PRIORIDADE MÁXIMA)**: gravar `file.filename` *antes* de passar por
    `secure_filename`, mais o `Content-Type` e os cabeçalhos da parte multipart.
    O sistema pode nomear as screenshots com data, hora ou um código do jogo.
 7. **Estrutura da imagem**, além do EXIF: comentários de JPEG, blocos de PNG,
