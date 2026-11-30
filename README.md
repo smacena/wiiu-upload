@@ -15,7 +15,7 @@ uma biblioteca pessoal de screenshots organizada por jogo.
 
 ## 1. Objetivo
 
-Abrir uma página no navegador do Wii U, escolher uma screenshot e enviá-la para o
+Abrir uma página no navegador do Wii U ou do 3DS, escolher uma screenshot e enviá-la para o
 computador, que guarda a imagem numa pasta por jogo.
 
 Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
@@ -31,6 +31,9 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 - HTML simples: o navegador do Wii U é antigo (baseado em WebKit), então nada de
   JavaScript moderno (`fetch`, arrow functions, template literals, etc.) na página.
 
+- O navegador do **3DS** é ainda mais limitado que o do Wii U: tela de 320 × 240 (baixo)
+  e 400 × 240 (cima), sem JavaScript moderno, sem recursos CSS novos.
+
 ## 3. Decisões tomadas
 
 | Assunto | Decisão |
@@ -40,6 +43,7 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 | Como aprender | Passo a passo: Claude explica, Sandro escreve o código. |
 | Editor | VS Code |
 | Porta | **3000** nos dois sistemas |
+| Consoles | **Wii U e Nintendo 3DS** (o Sandro tem os dois). O servidor os distingue pelo User-Agent. Wii U primeiro, 3DS em seguida, sobre o mesmo servidor. |
 | IP | Sem reserva no roteador. O Sandro confere o IP da máquina em uso antes de acessar pelo Wii U (ver seção 4). |
 | Etapa 9 (reconhecer o jogo pela imagem) | **Opcional**. Pode nem ser feita. |
 | Receptor Android | Ideia futura: **app Android nativo** (ver seção 11). |
@@ -100,7 +104,7 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 
 - [x] **Etapa 1** — Ambiente: Python, venv e Flask funcionando (Ubuntu feito; Mac pendente)
 - [x] **Etapa 2** — Servidor "Hello World" acessível pelo IP, no navegador do computador (Ubuntu, porta 3000)
-- [ ] **Etapa 3** — Mesma página aberta no navegador do Wii U
+- [ ] **Etapa 3** — Mesma página aberta no navegador do Wii U e no do 3DS (anotar o User-Agent de cada um)
 - [ ] **Etapa 4** — Formulário com `<input type="file">` (confirmar que o Wii U abre o seletor de imagens)
 - [ ] **Etapa 5** — Rota que recebe o POST e salva a imagem numa pasta
 - [ ] **Etapa 5.1** — Investigação: registrar em log tudo que o Wii U envia (ver seção 8)
