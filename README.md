@@ -128,7 +128,7 @@ python3 --version
 
 - `which <programa>` mostra o caminho do executável. Se não imprimir nada, o
   programa não está instalado.
-- `--version` mostra a versão (precisa ser 3.8 ou mais recente).
+- `--version` mostra a versão (precisa ser 3.9 ou mais recente).
 
 **Só no Ubuntu**, se faltar o módulo de venv ou o pip:
 
@@ -442,3 +442,74 @@ Post-Screen original. **Não é para consertar agora.** Pendências:
   serve o `layout-estatico/` na porta 3000 e imprime o User-Agent de cada acesso.
   Próximo passo: Etapa 3 (abrir no navegador do Wii U e anotar o User-Agent).
 - O VS Code já foi baixado.
+- Próxima sessão: **sexta-feira, no MacBook** (roteiro na seção 14).
+
+## 14. Retomada na sexta-feira (MacBook)
+
+**Antes de sentar:** avisar ao Claude "estou no Mac". Ele começa por esta seção.
+
+**Passo 1 — conferir o que o Mac tem:**
+
+```bash
+python3 --version
+git --version
+```
+
+Se o macOS abrir uma janela pedindo as "Command Line Developer Tools", aceitar (instala
+Python e Git da Apple). O Python do Mac costuma ser o **3.9**: serve, porque o
+`requirements.txt` agora é solto (`Flask>=3.1,<4`) e o `pip` escolhe as versões que
+cabem no Python da máquina. (Com versões fixas, o `click 8.5.1` exige Python 3.10 e
+o `pip install` falhava.)
+
+**Passo 2 — baixar o projeto** (repositório privado: usuário `smacena`, senha = token
+de acesso do GitHub; o Mac guarda no Chaveiro, então só pede uma vez). O `-b main` é
+necessário enquanto a branch padrão do GitHub não for trocada de `layout` para `main`:
+
+```bash
+cd ~/VS_Projects 2>/dev/null || mkdir -p ~/VS_Projects && cd ~/VS_Projects
+git clone -b main https://github.com/smacena/wiiu-upload.git
+cd wiiu-upload
+```
+
+**Passo 3 — ambiente virtual (cada máquina cria o seu `.venv`):**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip show flask
+```
+
+Esperado: `Version: 3.1.x`. O terminal mostra `(.venv)` no começo da linha.
+
+**Passo 4 — rodar o servidor e achar o IP do Mac:**
+
+```bash
+python server.py
+```
+
+Na primeira vez, o macOS pergunta se o Python pode aceitar conexões de entrada:
+clicar em **Permitir**. Em outro terminal, o IP:
+
+```bash
+ipconfig getifaddr en0
+```
+
+(Se não imprimir nada, tentar `en1`.) Porta 3000 (a 5000 é do AirPlay no Mac).
+Se a porta 3000 estiver ocupada por outro programa: `lsof -i :3000`.
+
+**Passo 5 — a Etapa 3, a que ficou pendente:**
+
+1. Abrir `http://<IP>:3000` no navegador do próprio Mac.
+2. Abrir o mesmo endereço no navegador do **Wii U** e no do **3DS**.
+3. Trazer ao Claude as duas linhas `User-Agent:` que o terminal imprimir e como a
+   página apareceu em cada console.
+
+**No fim da sessão:** `git add .`, `git commit -m "..."`, `git push`. No Ubuntu, o
+primeiro comando passa a ser `git pull`.
+
+**Pendências que não dependem do Mac:**
+- GitHub > Settings > General > Default branch > trocar `layout` por `main`.
+- No Ubuntu, rodar `git pull` para trazer `dados/`, o README e este roteiro.
+- Atualizar o quadro da seção 5 (Mac: Python, Flask, firewall, repositório).
+
