@@ -109,6 +109,7 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 - [ ] **Etapa 5** — Rota que recebe o POST e salva a imagem numa pasta
 - [ ] **Etapa 5.1** — Investigação: registrar em log tudo que o Wii U envia (ver seção 8)
 - [ ] **Etapa 5.2 (3DS)** — Suporte ao Nintendo 3DS: ler o EXIF `Software` da foto (Pillow) e consultar `dados/3ds_titulos.json`; layout estreito (tela de 320 px)
+- [ ] **Etapa 5.3** — Gravar os dados no EXIF das imagens, Wii U e 3DS (ver seção 8, "Gravar no EXIF")
 - [ ] **Etapa 6** — Campo para marcar o jogo no mesmo formulário
 - [ ] **Etapa 7** — Pastas por jogo, nome de arquivo único, evitar duplicatas por hash
 - [ ] **Etapa 8** — Galeria para navegar nas imagens
@@ -327,6 +328,23 @@ as ideias que contornam o problema, e depois a Etapa 9 (opcional), são a saída
 
 **Como registrar:** manter um arquivo `investigacao.md` com uma linha por teste
 (jogo, sistema usado, o que o log mostrou), para comparar depois.
+
+**Gravar no EXIF (mudança planejada, vale para Wii U e 3DS).** Os dados descobertos
+no envio ficam gravados dentro do próprio JPEG. Desenho já testado em rascunho nas
+8 imagens reais de teste (3 do Wii U, 5 do 3DS); **o código não está no projeto**:
+- Biblioteca: `piexif` (pip, funciona no Mac e no Ubuntu). Troca só o bloco EXIF; os
+  pixels ficam idênticos (conferido por hash), sem recomprimir.
+- O que gravar: `ImageDescription` e `XPTitle` (aceita japonês) com o nome do jogo;
+  `UserComment` com um JSON em ASCII (console, código do jogo, região, tela, nome
+  original do arquivo, jogo detectado, jogo digitado, data do envio, User-Agent).
+- Wii U: as imagens vêm sem EXIF, então também gravar `Make = Nintendo` e
+  `Model = Nintendo Wii U`. 3DS: já têm Make, Model, Software (código do jogo) e a
+  miniatura; **não sobrescrever**, só acrescentar. No teste, o único que mudou além do
+  que acrescentamos foram os ponteiros internos de posição, o que é normal.
+- O nome que o Sandro digitar no formulário vale mais que o detectado, e a galeria
+  (Etapa 8) deve regravar o EXIF quando ele corrigir o jogo.
+- Só JPEG por enquanto (PNG e outros ficam sem alteração). Alternativa mais completa:
+  `exiftool` (instalar com apt ou brew), que também grava XMP, mas é um programa extra.
 
 **Etapas 6 a 8.** Quando chegarmos lá, o Claude detalha. Ideias já conhecidas:
 `<select>` ou campo de texto para o jogo, hash SHA-256 do arquivo para detectar
