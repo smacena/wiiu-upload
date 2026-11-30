@@ -84,7 +84,7 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 | Python 3 e venv | ⏳ | ✅ (Python 3.10.12; precisou de `sudo apt install python3.10-venv`) |
 | Flask instalado no `.venv` | ⏳ | ✅ (Flask 3.1.3) |
 | Firewall liberando a porta 3000 | ⏳ | ⏳ |
-| Repositório do projeto (forma de sincronizar o código) | ⏳ | ⏳ |
+| Repositório do projeto (`smacena/wiiu-upload`, privado) | ⏳ clonar | ⏳ ligar a pasta local |
 
 **Diferenças entre os sistemas:**
 
@@ -93,8 +93,8 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 - **Dependências**: guardar a lista em `requirements.txt`; cada máquina roda
   `pip install -r requirements.txt`.
 - **Sincronizar o código**: a sugestão é Git (por exemplo, um repositório privado
-  no GitHub), com `.venv` e a pasta das imagens no `.gitignore`. **Ainda a decidir**
-  (alternativas: pasta sincronizada, pen drive).
+  no GitHub), com `.venv` e a pasta das imagens no `.gitignore`. **Decidido:** Git,
+  repositório privado `smacena/wiiu-upload` (branch `main`).
 
 ## 6. Roteiro (checklist)
 
