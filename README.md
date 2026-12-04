@@ -456,6 +456,15 @@ Post-Screen original. **Não é para consertar agora.** Pendências:
 - O VS Code já foi baixado.
 - Próxima sessão: **sexta-feira, no MacBook** (roteiro na seção 14).
 
+## 13b. App Android (pasta `android/`)
+
+O celular faz o papel do computador: o app liga um servidor na porta 3000 (NanoHTTPD) com as mesmas páginas
+(`layout-estatico/`) e as mesmas tabelas (`dados/`), detecta o jogo, grava o EXIF e salva em
+`Fotos > WiiU-Upload > <jogo>`. Android 10 ou mais novo. Compila sozinho no GitHub (aba Actions, artefato
+`WiiU-Upload-apk`) ou local: `cd android && ./gradlew assembleDebug`.
+Para instalar o APK: permitir "instalar apps desconhecidos" no celular. Logs: abrir `http://<IP>:3000/log`.
+**Ainda não testado em aparelho real.**
+
 ## 14. Retomada na sexta-feira (MacBook)
 
 **Antes de sentar:** avisar ao Claude "estou no Mac". Ele começa por esta seção.

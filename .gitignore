@@ -5,3 +5,9 @@ uploads/
 prototipo-antigo/
 original-backup-local/
 logs/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+android/.kotlin/
