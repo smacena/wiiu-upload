@@ -1,0 +1,44 @@
+/* Ajustes só para o navegador do Nintendo 3DS (tela de baixo: 320 x 240 px).
+   O servidor injeta este arquivo depois de style.css quando o User-Agent traz "Nintendo 3DS".
+   Mesmas regras de sempre: sem flexbox, sem rem/vh, sem JavaScript. */
+
+body { font-size: 14px; }
+
+.cabecalho { padding: 8px 0 10px; }
+.cabecalho img { width: 33px; height: 29px; margin-right: 6px; }
+.cabecalho .titulo { font-size: 18px; letter-spacing: 0; }
+
+.cartao { margin: 0 4px; padding: 10px 8px 12px; }
+.cartao.esquerda { padding-left: 8px; padding-right: 8px; }
+
+.texto { font-size: 14px; margin-bottom: 10px; }
+.texto br { display: none; }
+
+.botao { width: 280px; height: 42px; line-height: 42px; font-size: 16px; margin-bottom: 6px; }
+.botao.azul-claro  { background-image: url(img/btn_azulclaro_3ds.png); }
+.botao.azul-escuro { background-image: url(img/btn_azulescuro_3ds.png); }
+.botao.ardosia     { background-image: url(img/btn_ardosia_3ds.png); }
+
+.rotulo { font-size: 14px; }
+input[type="file"] { font-size: 14px; }
+input.texto-campo { width: 250px; height: 26px; font-size: 14px; }
+.ajuda { font-size: 12px; }
+.pergunta { font-size: 14px; margin-left: 0; }
+
+.publicar {
+  width: 280px; height: 65px; padding-left: 36px; font-size: 20px; line-height: 58px;
+  background-image: url(img/btn_publicar_3ds.png);
+}
+.publicar img { left: 8px; top: 10px; width: 40px; height: 35px; }
+
+.titulo-ok { font-size: 18px; }
+.voltar { width: 150px; height: 43px; line-height: 43px; font-size: 16px; margin-top: 10px; background-image: url(img/btn_voltar_3ds.png); }
+
+.link-seta { font-size: 13px; padding-left: 30px; height: 20px; line-height: 20px; background-size: 20px 20px; }
+
+.rodape { margin: 8px 6px 14px; }
+.marca { font-size: 12px; }
+.marca img { width: 100px; height: 25px; }
+.rodape .marca.direita { width: 100px; }
+
+.miniatura img { width: 130px; }

@@ -18,7 +18,7 @@ uma biblioteca pessoal de screenshots organizada por jogo.
 Abrir uma página no navegador do Wii U ou do 3DS, escolher uma screenshot e enviá-la para o
 computador, que guarda a imagem numa pasta por jogo.
 
-Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
+**Divisão de trabalho (atualizada):** o Claude escreve todo o código; o Sandro roda o servidor e testa nos consoles (Wii U, 3DS) e nos dois computadores.
 
 ## 2. Restrições (não negociáveis)
 
@@ -40,7 +40,7 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 |---|---|
 | Máquinas | **MacBook (M1) e Ubuntu**, alternando por dia (ver seção 5). Galaxy/Termux/Syncthing foram descartados como parte do roteiro principal. |
 | Linguagem do servidor | **Python com Flask** (a ideia inicial era Node, mas o Flask entrega o arquivo pronto em `request.files`, sem biblioteca extra). |
-| Como aprender | Passo a passo: Claude explica, Sandro escreve o código. |
+| Como aprender | O Claude escreve o código; o Sandro testa. |
 | Editor | VS Code |
 | Porta | **3000** nos dois sistemas |
 | Consoles | **Wii U e Nintendo 3DS** (o Sandro tem os dois). O servidor os distingue pelo User-Agent. Wii U primeiro, 3DS em seguida, sobre o mesmo servidor. |
@@ -105,14 +105,14 @@ Quem escreve o código é o Sandro; o Claude guia, explica e revisa.
 - [x] **Etapa 1** — Ambiente: Python, venv e Flask funcionando (Ubuntu feito; Mac pendente)
 - [x] **Etapa 2** — Servidor "Hello World" acessível pelo IP, no navegador do computador (Ubuntu, porta 3000)
 - [ ] **Etapa 3** — Mesma página aberta no navegador do Wii U e no do 3DS (anotar o User-Agent de cada um)
-- [ ] **Etapa 4** — Formulário com `<input type="file">` (confirmar que o Wii U abre o seletor de imagens)
-- [ ] **Etapa 5** — Rota que recebe o POST e salva a imagem numa pasta
-- [ ] **Etapa 5.1** — Investigação: registrar em log tudo que o Wii U envia (ver seção 8)
-- [ ] **Etapa 5.2 (3DS)** — Suporte ao Nintendo 3DS: ler o EXIF `Software` da foto (Pillow) e consultar `dados/3ds_titulos.json`; layout estreito (tela de 320 px)
-- [ ] **Etapa 5.3** — Gravar os dados no EXIF das imagens, Wii U e 3DS (ver seção 8, "Gravar no EXIF")
-- [ ] **Etapa 6** — Campo para marcar o jogo no mesmo formulário
-- [ ] **Etapa 7** — Pastas por jogo, nome de arquivo único, evitar duplicatas por hash
-- [ ] **Etapa 8** — Galeria para navegar nas imagens
+- [x] **Etapa 4** — Formulário com `<input type="file">` (confirmar que o Wii U abre o seletor de imagens)
+- [x] **Etapa 5** — Rota que recebe o POST e salva a imagem numa pasta
+- [x] **Etapa 5.1** — Investigação: o servidor grava em `logs/` (acessos.jsonl, envios.jsonl) o nome do arquivo original, cabeçalhos, User-Agent e campos do formulário. **Falta testar nos consoles.**
+- [x] **Etapa 5.2 (3DS)** — Suporte ao Nintendo 3DS: ler o EXIF `Software` da foto (Pillow) e consultar `dados/3ds_titulos.json`; layout estreito (tela de 320 px)
+- [x] **Etapa 5.3** — Gravar os dados no EXIF das imagens, Wii U e 3DS (ver seção 8, "Gravar no EXIF")
+- [x] **Etapa 6** — Campo para marcar o jogo no mesmo formulário
+- [x] **Etapa 7** — Pastas por jogo, nome de arquivo único, evitar duplicatas por hash
+- [x] **Etapa 8** — Galeria para navegar nas imagens
 - [ ] **Etapa 9 (opcional)** — Sugestão automática do jogo pela imagem (ver seção 9)
 
 ## 7. Etapa 1 — preparar o ambiente
@@ -435,6 +435,18 @@ Post-Screen original. **Não é para consertar agora.** Pendências:
 - No Flask, `style.css` e `script.js` vão para a pasta `static/`.
 
 ## 13. Estado atual
+
+- **Código das Etapas 4–8 escrito e testado sem console** (`python testes.py`, com imagens sintéticas e as
+  amostras do ImageShare). Arquivos: `server.py` (rotas `/`, `/enviar`, `/publicado`, `/jogos`, `/galeria`,
+  `/arquivo/...`), `jogos.py` (detecta o jogo e grava o EXIF), `armazenamento.py` (pasta por jogo, SHA-256
+  contra duplicatas, `uploads/indice.json`), `layout-estatico/3ds.css` (tela de 320 px do 3DS).
+- **Falta validar em hardware real:** que o Wii U manda `WiiU_screenshot_(TV|GamePad)_XXXXX.jpg` e que o 3DS
+  manda o EXIF com `Software` = código do jogo. Se não mandarem, o log (`logs/envios.jsonl`) mostra o que veio;
+  o campo "Nome do jogo" do formulário vale de qualquer jeito e sobrepõe o detectado.
+- Teste dos consoles: rodar `python server.py`, abrir `http://<IP-do-computador>:3000` no Wii U e no 3DS,
+  enviar uma screenshot de cada e conferir `uploads/` e `logs/`.
+
+### Histórico anterior
 
 - Sistema em uso agora: **Ubuntu**.
 - Etapa 1 concluída no Ubuntu (projeto em `~/VS_Projects/wiiu-upload`, Flask 3.1.3).

@@ -241,3 +241,8 @@ input.texto-campo {
   float: right;
   width: 160px;
 }
+
+/* ---------- galeria ---------- */
+.miniaturas { margin: 10px 0 0; text-align: center; }
+.miniatura { display: inline-block; margin: 4px; }
+.miniatura img { border: 1px solid #ccc; vertical-align: top; height: auto; }
