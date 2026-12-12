@@ -10,10 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
-      - name: Instalar SDK Android
-        run: |
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+      - uses: android-actions/setup-android@v3
       - name: Compilar
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
