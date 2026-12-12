@@ -5,8 +5,7 @@
 body { font-size: 14px; }
 
 .cabecalho { padding: 8px 0 10px; }
-.cabecalho img { width: 33px; height: 29px; margin-right: 6px; }
-.cabecalho .titulo { font-size: 18px; letter-spacing: 0; }
+.cabecalho img { width: 300px; height: 45px; }
 
 .cartao { margin: 0 4px; padding: 10px 8px 12px; }
 .cartao.esquerda { padding-left: 8px; padding-right: 8px; }

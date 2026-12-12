@@ -70,7 +70,8 @@ def gravar_exif(caminho, info, nome_original, titulo_manual=None, user_agent=Non
     """Grava os dados no EXIF do JPEG, sem recomprimir a imagem.
 
     Não mexe no que a imagem já tem (no 3DS: Make, Model, Software, DateTime...).
-    `titulo_manual` (o que o Sandro digitou no formulário) vale mais que o detectado.
+    `titulo_manual` (o que o Sandro digitou no formulário) só vale se o jogo não foi reconhecido;
+    o texto digitado sempre fica guardado no UserComment (campo `jogo_informado`).
     Devolve True se gravou, False se não era um JPEG.
     """
     caminho = str(caminho)
@@ -79,7 +80,7 @@ def gravar_exif(caminho, info, nome_original, titulo_manual=None, user_agent=Non
     exif = _ler_exif(caminho)
     zeroth, exif_ifd = exif["0th"], exif["Exif"]
 
-    titulo = titulo_manual or info.get("titulo")
+    titulo = info.get("titulo") or titulo_manual
     if titulo:
         zeroth[piexif.ImageIFD.ImageDescription] = titulo.encode("utf-8")
         zeroth[piexif.ImageIFD.XPTitle] = titulo.encode("utf-16le")  # aceita japonês, etc.

@@ -67,7 +67,7 @@ object Jogos {
     fun gravarExif(arquivo: File, info: Info, nomeOriginal: String?, tituloManual: String?, userAgent: String?): Boolean {
         return try {
             val exif = ExifInterface(arquivo)
-            val titulo = tituloManual ?: info.titulo
+            val titulo = info.titulo ?: tituloManual
             if (titulo != null) exif.setAttribute(ExifInterface.TAG_IMAGE_DESCRIPTION, titulo)
             if (info.console == "Wii U") { // screenshots do Wii U vêm sem EXIF
                 if (exif.getAttribute(ExifInterface.TAG_MAKE) == null) exif.setAttribute(ExifInterface.TAG_MAKE, "Nintendo")

@@ -64,8 +64,14 @@ r = enviar(jpeg(), "WiiU_screenshot_TV_010ED.jpg")
 confere("duplicata detectada", "d=1" in r.headers["Location"])
 confere("duplicata não cria 2º arquivo", len(list(armazenamento.PASTA_UPLOADS.glob("*/*.jpg"))) == 1)
 
-# nome manual vence, e é seguro como pasta
-r = enviar(jpeg((1, 2, 3)), "WiiU_screenshot_TV_010ED.jpg", jogo="../../etc/Jogo Teste ção")
+# o jogo detectado vence o texto digitado (a pasta continua a do jogo reconhecido)
+r = enviar(jpeg((7, 7, 7)), "WiiU_screenshot_TV_010ED.jpg", jogo="texto qualquer")
+confere("jogo detectado vence o texto digitado", not (armazenamento.PASTA_UPLOADS / "texto-qualquer").exists())
+confere("texto digitado não cria pasta nem muda a do jogo", (armazenamento.PASTA_UPLOADS / reg["pasta"]).is_dir()
+        and len(list((armazenamento.PASTA_UPLOADS / reg["pasta"]).glob("*.jpg"))) == 2)
+
+# jogo não reconhecido: o texto digitado vale, e é seguro como pasta
+r = enviar(jpeg((1, 2, 3)), "qualquer-nome.jpg", jogo="../../etc/Jogo Teste ção")
 confere("nome manual sem path traversal", all(p.resolve().is_relative_to(armazenamento.PASTA_UPLOADS.resolve())
                                                for p in armazenamento.PASTA_UPLOADS.rglob("*")))
 confere("pasta do nome manual", (armazenamento.PASTA_UPLOADS / "etc-Jogo-Teste-cao").is_dir())

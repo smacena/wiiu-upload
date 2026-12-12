@@ -341,8 +341,9 @@ no envio ficam gravados dentro do próprio JPEG. Desenho já testado em rascunho
   `Model = Nintendo Wii U`. 3DS: já têm Make, Model, Software (código do jogo) e a
   miniatura; **não sobrescrever**, só acrescentar. No teste, o único que mudou além do
   que acrescentamos foram os ponteiros internos de posição, o que é normal.
-- O nome que o Sandro digitar no formulário vale mais que o detectado, e a galeria
-  (Etapa 8) deve regravar o EXIF quando ele corrigir o jogo.
+- O jogo detectado vale mais que o texto digitado no formulário; o texto só é usado quando o jogo não é
+  reconhecido (e fica sempre no `UserComment`, campo `jogo_informado`). A galeria (Etapa 8) deve regravar o
+  EXIF quando ele corrigir o jogo.
 - Só JPEG por enquanto (PNG e outros ficam sem alteração). Alternativa mais completa:
   `exiftool` (instalar com apt ou brew), que também grava XMP, mas é um programa extra.
 
@@ -442,7 +443,7 @@ Post-Screen original. **Não é para consertar agora.** Pendências:
   contra duplicatas, `uploads/indice.json`), `layout-estatico/3ds.css` (tela de 320 px do 3DS).
 - **Falta validar em hardware real:** que o Wii U manda `WiiU_screenshot_(TV|GamePad)_XXXXX.jpg` e que o 3DS
   manda o EXIF com `Software` = código do jogo. Se não mandarem, o log (`logs/envios.jsonl`) mostra o que veio;
-  o campo "Nome do jogo" do formulário vale de qualquer jeito e sobrepõe o detectado.
+  o campo "Nome do jogo" do formulário só vale quando o jogo não é reconhecido.
 - Teste dos consoles: rodar `python server.py`, abrir `http://<IP-do-computador>:3000` no Wii U e no 3DS,
   enviar uma screenshot de cada e conferir `uploads/` e `logs/`.
 

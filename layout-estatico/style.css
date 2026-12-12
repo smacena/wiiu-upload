@@ -22,24 +22,14 @@ body {
 
 .cabecalho {
   text-align: center;
-  padding: 24px 0 27px;
+  padding: 16px 0 19px;
   white-space: nowrap;
 }
 
 .cabecalho img {
-  width: 65px;
-  height: 58px;
+  width: 530px;
+  height: 80px;
   vertical-align: middle;
-  margin-right: 12px;
-}
-
-.cabecalho .titulo {
-  display: inline-block;
-  vertical-align: middle;
-  color: #f5a21f;
-  font-size: 42px;
-  font-weight: normal;
-  letter-spacing: -1px;
 }
 
 /* ---------- cartão branco ---------- */

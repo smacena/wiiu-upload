@@ -85,7 +85,7 @@ def guardar(dados, formato, nome_original, titulo_manual=None, user_agent=None):
         temporario.write_bytes(dados)
         try:
             info = jogos.detectar_jogo(nome_original, temporario)
-            titulo = titulo_manual or info["titulo"]
+            titulo = info["titulo"] or titulo_manual  # o jogo detectado manda; o texto digitado é só reserva
             codigo_util = None if info["codigo"] == jogos.CODIGO_3DS_IGNORADO else info["codigo"]
             pasta = nome_de_pasta(titulo, codigo_util)
             if formato == "JPEG":

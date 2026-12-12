@@ -58,7 +58,7 @@ class Armazenamento(private val ctx: Context) {
         idx.optJSONObject(sha)?.let { return resultado(it, true) }
 
         val info = Jogos.detectar(nomeOriginal, temp)
-        val titulo = tituloManual ?: info.titulo
+        val titulo = info.titulo ?: tituloManual // o jogo detectado manda; o texto digitado é só reserva
         val codigoUtil = if (info.codigo == Jogos.CODIGO_IGNORADO) null else info.codigo
         val pasta = nomeDePasta(titulo, codigoUtil)
         if (formato == "JPEG") Jogos.gravarExif(temp, info, nomeOriginal, tituloManual, userAgent)
